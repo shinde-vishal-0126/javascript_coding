@@ -39,7 +39,7 @@ console.log(reverseString(str))
 
 
 
-// For loop (backward for loop )
+// For loop (backward for)
 
 function reverseString1(str) {
     let reverse = ''
