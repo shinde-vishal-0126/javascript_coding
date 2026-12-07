@@ -44,6 +44,17 @@ function findMissingNumber(arr) {
   const n = arr.length + 1;
   let xor = 0;
 
+  // Here perform like this operation in binary format
+
+  // Step (i)	Calculation	Binary Math	xor Result
+  // 1	0 ^ 1	000 ^ 001 = 001	1
+  // 2	1 ^ 2	001 ^ 010 = 011	3
+  // 3	3 ^ 3	011 ^ 011 = 000	0
+  // 4	0 ^ 4	000 ^ 100 = 100	4
+  // 5	4 ^ 5	100 ^ 101 = 001	1
+  // 6	1 ^ 6	001 ^ 110 = 111	7
+  // 7	7 ^ 7	111 ^ 111 = 000	0
+
   // 1 se n tak saare numbers XOR karo
   for (let i = 1; i <= n; i++) {
     xor ^= i;
@@ -53,6 +64,14 @@ function findMissingNumber(arr) {
   // Jo dono jagah hain woh cancel ho jaayenge (a ^ a = 0)
   for (let i = 0; i < arr.length; i++) {
     xor ^= arr[i];
+
+    // Index (i) | arr[i] | Calculation | Binary Math     | xor Result
+    // 0         | 1      | 0 ^ 1       | 000 ^ 001 = 001 | 1
+    // 1         | 2      | 1 ^ 2       | 001 ^ 010 = 011 | 3
+    // 2         | 4      | 3 ^ 4       | 011 ^ 100 = 111 | 7
+    // 3         | 5      | 7 ^ 5       | 111 ^ 101 = 010 | 2
+    // 4         | 6      | 2 ^ 6       | 010 ^ 110 = 100 | 4
+    // 5         | 7      | 4 ^ 7       | 100 ^ 111 = 011 | 3  <-- Final Answer
   }
 
   // Sirf missing number bacha
