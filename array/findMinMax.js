@@ -6,20 +6,20 @@
 let arr = [1, 9, 87, 65, 655];
 
 function findMinMax(arr) {
-  let min = arr[0];
-  let max = arr[0];
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] > max) {
-      max = arr[i];
+    let min = arr[0];
+    let max = arr[0];
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+        if (arr[i] < min) {
+            min = arr[i];
+        }
     }
-    if (arr[i] < min) {
-      min = arr[i];
-    }
-  }
-  return {
-    min,
-    max,
-  };
+    return {
+        min,
+        max,
+    };
 }
 console.log(findMinMax(arr));
 
@@ -40,48 +40,48 @@ console.log(findMinMax(arr));
  * Space Complexity: O(1)  -> only 4 variables, no extra array
  */
 function findMinMax(arr) {
-  // STEP 1: Edge case - empty array
-  // An empty array has no min or max.
-  // Also arr[0] would be undefined, so we return null early.
-  if (arr.length === 0) return null;
+    // STEP 1: Edge case - empty array
+    // An empty array has no min or max.
+    // Also arr[0] would be undefined, so we return null early.
+    if (arr.length === 0) return null;
 
-  // STEP 2: Initialise min and max with the FIRST element
-  // Why arr[0] and not 0?
-  // If the array is [-5, -2, -9], starting max at 0 would give max = 0,
-  // which is wrong because 0 is not in the array.
-  // Starting with a real value from the array is always safe.
-  let min = arr[0];
-  let max = arr[0];
+    // STEP 2: Initialise min and max with the FIRST element
+    // Why arr[0] and not 0?
+    // If the array is [-5, -2, -9], starting max at 0 would give max = 0,
+    // which is wrong because 0 is not in the array.
+    // Starting with a real value from the array is always safe.
+    let min = arr[0];
+    let max = arr[0];
 
-  // STEP 3: Set up the two pointers
-  // left  -> first index (0)
-  // right -> last index (length - 1)
-  // Example: [5, 2, 9, 1, 7, 3]
-  //           L              R
-  let left = 0;
-  let right = arr.length - 1;
+    // STEP 3: Set up the two pointers
+    // left  -> first index (0)
+    // right -> last index (length - 1)
+    // Example: [5, 2, 9, 1, 7, 3]
+    //           L              R
+    let left = 0;
+    let right = arr.length - 1;
 
-  // STEP 4: Loop until the pointers cross each other
-  // We use <= (not <) so that for ODD length arrays,
-  // the MIDDLE element is also checked (when left === right).
-  // Example: [4, 8, 1, 6, 3] -> middle element 1 is the min.
-  // With "<" the loop would skip it and give the wrong answer (min = 3).
-  while (left <= right) {
-    // Compare 3 values: current min, left element, right element.
-    // Math.min returns the smallest of them -> new min.
-    min = Math.min(min, arr[left], arr[right]);
+    // STEP 4: Loop until the pointers cross each other
+    // We use <= (not <) so that for ODD length arrays,
+    // the MIDDLE element is also checked (when left === right).
+    // Example: [4, 8, 1, 6, 3] -> middle element 1 is the min.
+    // With "<" the loop would skip it and give the wrong answer (min = 3).
+    while (left <= right) {
+        // Compare 3 values: current min, left element, right element.
+        // Math.min returns the smallest of them -> new min.
+        min = Math.min(min, arr[left], arr[right]);
 
-    // Same for max: Math.max returns the largest -> new max.
-    max = Math.max(max, arr[left], arr[right]);
+        // Same for max: Math.max returns the largest -> new max.
+        max = Math.max(max, arr[left], arr[right]);
 
-    // Move both pointers one step toward the middle.
-    left++; // left moves forward  ->
-    right--; // right moves backward <-
-  }
+        // Move both pointers one step toward the middle.
+        left++; // left moves forward  ->
+        right--; // right moves backward <-
+    }
 
-  // STEP 5: Return both values as an object
-  // { min, max } is shorthand for { min: min, max: max }
-  return { min, max };
+    // STEP 5: Return both values as an object
+    // { min, max } is shorthand for { min: min, max: max }
+    return { min, max };
 }
 
 /*

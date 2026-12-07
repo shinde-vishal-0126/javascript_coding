@@ -12,16 +12,20 @@ def: primise number is whole number grather then 1  that has only two factors (1
 // Check a Single Prime Number
 let num = 5;
 function findPrimeNumber(num) {
-  if (num < 1) {
-    return "less then 1 not a prime number";
-  } else if (num === 1) {
-    return "1 not a prime number not composite number";
-  }
-  for (let i = 2; i < num; i++) {
-    if (num % i === 0) {
-      return false;
+    if (num < 1) {
+        return "less then 1 not a prime number";
+    } else if (num === 1) {
+        return "1 not a prime number not composite number";
     }
-  }
-  return true;
+    for (let i = 2; i < num; i++) {
+        if (num % i === 0) {
+            return false;
+        }
+    }
+    return true;
 }
 console.log(findPrimeNumber(num));
+
+
+// Time complexity =  O(n);
+// Space Complexity = O(1)
