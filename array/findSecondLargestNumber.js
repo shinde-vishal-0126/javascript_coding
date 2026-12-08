@@ -95,6 +95,7 @@ function findSecondLargest(arr) {
   // Two pointers: ek start (0) se, ek end (arr.length - 1) se
   let left = 0;
   let right = arr.length - 1;
+  
   while (left <= right) {
     let candidates;
     // Proper if...else condition dono pointers ke liye

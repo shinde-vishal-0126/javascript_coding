@@ -2,8 +2,8 @@
 # Merge two array
 */
 
-let arr = ['1', '2', '3', '5'];
-let arr1 = ['11', '22', '33', '15'];
+let arr = [1, 2, 3, 5];
+let arr1 = [11, 22, 33, 15,60,50];
 
 // concat method
 let result = arr.concat(arr1);
