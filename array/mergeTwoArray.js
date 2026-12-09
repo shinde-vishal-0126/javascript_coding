@@ -5,7 +5,8 @@
 let arr = [1, 2, 3, 5];
 let arr1 = [11, 22, 33, 15,60,50];
 
-// concat method
+// 1 concat method
+
 let result = arr.concat(arr1);
 console.log(result)
 // TC : o(m+n)
@@ -13,7 +14,7 @@ console.log(result)
 
 
 
-//spread operator
+// 2. spread operator
 let res = [...arr, ...arr1];
 console.log(res)
 

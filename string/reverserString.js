@@ -5,8 +5,6 @@
 
 // using 2 pointers
 let str = "vishal";
-//l
-// r
 
 function reverseString(str) {
     // Split() : Convert string into array.
