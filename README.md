@@ -11,6 +11,7 @@
 5. [Merge Two Array](array/mergeTwoArray.js)
 6. [Missing Number](array/missingNumber.js)
 7. [Sum Of All Elements](array/sumOfAllElements.js)
+8. [Two Array Equal Or Not](array/twoArrayEqualOrNOt.js)
 
 ### Number
 
